@@ -1,90 +1,85 @@
-# Riverside Massage & Spa — Static Website (HTML/CSS)
+# Riverside Massage and Spa
 
-Recruiter/developer overview: this is a clean, multi-page marketing site for a fictional wellness business, focused on solid information architecture, consistent page layout, and reusable CSS components—implemented with semantic HTML and hand-authored CSS (no frameworks, no build step).
+Static multi-page marketing site built with semantic HTML and hand-authored CSS (no JavaScript, no build step).
 
-## Project Goals (What This Demonstrates)
+**Live preview:** https://riversidemassage.fcjamison.com/
 
-- **Interface design fundamentals**: consistent header/nav/footer, predictable grid, readable typography, and clear content hierarchy.
-- **Responsive layout techniques**: Flexbox-based structure with wrapping for smaller viewports.
-- **Form UI implementation**: styled fieldsets, labels, inputs, textarea, and primary CTA button.
-- **Maintainable static-site structure**: shared navigation pattern across pages and a single stylesheet.
+## Quick Start
+
+### Option A: Open directly
+
+Open `index.html` in your browser and navigate via the site links.
+
+### Option B: Run a local static server (recommended)
+
+From the repository root:
+
+```bash
+python -m http.server 8000
+```
+
+Then open: http://127.0.0.1:8000/
+
+### VS Code task
+
+This repo includes a VS Code task **Open in Browser** that opens the live preview in Chrome.
+
+## Project Structure
+
+Top-level pages:
+
+- `index.html` — home
+- `services.html` — services hub
+- `massage.html`, `facial.html` — service detail pages
+- `staff.html` — staff listing
+- `brenda.html`, `rolita.html` — staff bio pages
+- `scheduling.html` — scheduling form (front-end only)
+- `contact.html` — contact form (front-end only)
+
+Assets:
+
+- `css/myStyles.css` — global site stylesheet
+- `images/` — images used across pages
 
 ## Tech Stack
 
-- **HTML5** (multi-page site, semantic structure, accessible image `alt` text)
-- **CSS3** (Flexbox layout, simple “reset” via `box-sizing`, reusable classes)
-- **No JavaScript**, no package manager, no build tooling
+- HTML5
+- CSS3 (Flexbox layout)
+- No JavaScript
+- No package manager / bundler
 
-## Site Architecture
+## Implementation Notes (How the Site Works)
 
-**Pages**
+### Shared layout
 
-- Home: `index.html`
-- Services hub: `services.html`
-- Service detail pages: `massage.html`, `facial.html`
-- Staff listing: `staff.html`
-- Staff bios: `brenda.html`, `rolita.html`
-- Scheduling form: `scheduling.html`
-- Contact form: `contact.html`
+Each page follows the same overall structure:
 
-**Assets**
+`header` (masthead image) → `nav` (site links) → `main` (content) → `footer`.
 
-- Styles: `css/myStyles.css`
-- Images: `images/`
+### Navigation “active” state
 
-## Design & UI System (Implementation Notes)
+The active navigation item is controlled by adding the `active` class to the current page’s nav button.
+When creating a new page or renaming a page, update the nav on every HTML file to keep the active state consistent.
 
-- **Global frame**: every page uses the same high-level structure: masthead image (header), persistent navigation (nav), main content area (main), and a consistent footer.
-- **Navigation state**: active page highlighting is handled with a simple `active` class on the current nav button.
-- **Layout pattern**: most content pages use a **two-column layout** (`#colLeft` / `#colRight`) with Flexbox for equal columns and `flex-wrap` for responsive behavior.
-- **Readable typography**: larger body copy on content pages and increased line-height to support comfortable scanning.
-- **Visual hierarchy**: headings use subtle text-shadow, and images anchor each section (hero/teaser images on key pages).
+### Common layout pattern
 
-## CSS Architecture (How Styling Is Organized)
+Many pages use a two-column layout with `#colLeft` and `#colRight` and rely on Flexbox + wrapping for smaller viewports.
 
-- **Global reset-like baseline**: `box-sizing: border-box` is applied consistently (including pseudo-elements) to make sizing predictable.
-- **Component classes**:
-	- `.navButton`, `.navPhone`, `.active` for navigation
-	- `.services` for service tiles
-	- `.bio`, `#bioSections`, `.section` for staff bio layout
-	- `.schedule`, `.contact`, `.formScheduling`, `.formContact` for form pages
-- **Layout safety**: `.clearfix` is included for float clearing where floats are used (e.g., images/bio layout), even though main layout is Flexbox.
+### Forms
 
-## Forms (Scheduling + Contact)
+`scheduling.html` and `contact.html` are front-end-only implementations. They do not submit to a back-end endpoint.
 
-- Uses semantic grouping with `<fieldset>` / `<legend>`.
-- Inputs/selects/textarea are styled for full-width, consistent spacing, and clear affordance.
-- Submit button is styled as a primary CTA with hover state.
+## Making Changes
 
-Note: forms are **front-end only** (no server-side submission handler included).
+- **Styles:** edit `css/myStyles.css`
+- **Content:** edit the relevant `.html` file(s)
+- **Images:** add/replace assets in `images/` and update `<img>` `src` paths accordingly
 
-## Accessibility & Standards
+## Deploying
 
-- `lang="en"` and `meta viewport` are present.
-- Images include descriptive `alt` attributes.
-- Labels are used to support form comprehension.
-
-## Local Preview / Running the Site
-
-Option A — open directly:
-
-1. Open `index.html` in a browser.
-2. Navigate via the site header links.
-
-Option B — run a simple local server (recommended):
-
-- If you have Python: `python -m http.server` and then open `http://localhost:8000/`
-- Any static server works (VS Code Live Server, nginx, etc.)
-
-If you’re using the provided local domain workflow, open: `http://2017riversidemassageandspa.localhost/`.
-
-## What I’d Improve Next (If Extending This Project)
-
-- Add **mobile-specific navigation** treatment (e.g., stacked layout or hamburger) via media queries.
-- Add **:focus-visible** styles for keyboard users and confirm color contrast.
-- Consolidate repeated HTML via a templating approach (server-side includes or a static-site generator) while preserving the current design.
-- Add lightweight SEO enhancements (page descriptions, Open Graph tags) and performance optimizations (responsive images).
+This is a static site; it can be hosted on any static host (IIS, GitHub Pages, Netlify, S3, etc.).
+The current live preview is hosted at https://riversidemassage.fcjamison.com/.
 
 ## Context
 
-Originally built as part of SNHU IT-649 (Interface Design for Web) to practice multi-page information architecture and CSS layout fundamentals.
+Originally built for SNHU IT-649 (Interface Design for Web) to practice multi-page information architecture and CSS layout fundamentals.
